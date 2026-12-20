@@ -1,6 +1,6 @@
 # k-cli-config
 
-K0820 · 参数来源追踪 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0820 · 参数来源追踪 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 命令行参数来源追踪器，按严格优先级（cli > env > file > default）解析最终生效来源并记录覆盖层级数。
 
@@ -11,7 +11,7 @@ K0820 · 参数来源追踪 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cli_config;`：
 
 ```sh
-k add kense-labs/k-cli-config --version "^0.1.0"
+k add kense-labs/k-cli-config --version "^0.1.1"
 k lock
 k audit
 ```
