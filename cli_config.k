@@ -1,7 +1,7 @@
 namespace cli_config;
 
 import std;
-import .internal.core;
+import .internal.cli_config_core;
 
 // source: 0=none, 1=default, 2=file, 3=cli, 4=env (wait: 1=default, 2=file, 3=cli? Let's keep clean: 1=default, 2=file, 3=env, 4=cli)
 struct OptionOrigin {
@@ -18,7 +18,7 @@ fn config_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn locate_option(has_default: bool, has_file: bool, has_env: bool, has_cli: bool, required: bool) -> OptionOrigin {
-    let cnt = core::count_layers(has_default, has_file, has_env, has_cli);
+    let cnt = cli_config_core::count_layers(has_default, has_file, has_env, has_cli);
     if cnt == 0 {
         if required {
             return OptionOrigin { ok: false, rc: 1, source: 0, overrides: 0 };
