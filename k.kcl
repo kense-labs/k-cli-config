@@ -1,6 +1,6 @@
 package {
     name = "cli_config"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0820 K 参数来源追踪 (开发与运维 / 命令行工具)"

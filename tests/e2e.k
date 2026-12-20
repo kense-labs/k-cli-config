@@ -11,5 +11,10 @@ fn main() {
     let e = cli_config::locate_option(false, false, false, false, true);
     assert(!e.ok && e.rc == 1);
     assert(cli_config::config_diagnostic(e.rc) == "required_option_missing");
+    assert(cli_config::config_diagnostic(99) == "unknown_error");
+    let r0 = cli_config::locate_option(false, false, false, false, false);
+    assert(r0.ok && r0.source == 0);
+    let rd = cli_config::locate_option(true, false, false, false, false);
+    assert(rd.ok && rd.source == 4 && rd.overrides == 0);
     print("E2E OK");
 }
