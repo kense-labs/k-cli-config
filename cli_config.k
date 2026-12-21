@@ -11,13 +11,13 @@ struct OptionOrigin {
     overrides: i64  = 0,
 }
 
-fn config_diagnostic(rc: i64) -> const u8[:] {
+inline fn config_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "required_option_missing"; }
     return "unknown_error";
 }
 
-fn locate_option(has_default: bool, has_file: bool, has_env: bool, has_cli: bool, required: bool) -> OptionOrigin {
+inline fn locate_option(has_default: bool, has_file: bool, has_env: bool, has_cli: bool, required: bool) -> OptionOrigin {
     let cnt = cli_config_core::count_layers(has_default, has_file, has_env, has_cli);
     if cnt == 0 {
         if required {
